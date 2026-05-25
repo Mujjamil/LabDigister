@@ -14,6 +14,7 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.button.MaterialButton;
+import com.labdigitiser.network.PermissionManager;
 import com.labdigitiser.network.WebsiteRepository;
 import com.labdigitiser.network.model.ApiDashboardData;
 import com.labdigitiser.network.model.ApiDashboardEntry;
@@ -85,6 +86,12 @@ public class ReportsFragment extends Fragment {
         return view;
     }
 
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        bindPermissionUpdates();
+    }
+
     private void bindViews(View view) {
         plantText = view.findViewById(R.id.tv_export_plant_name);
         syncBadgeText = view.findViewById(R.id.tv_export_sync_badge);
@@ -113,7 +120,19 @@ public class ReportsFragment extends Fragment {
         chipMonth.setOnClickListener(v -> selectRange(RANGE_MONTH));
     }
 
+    private void bindPermissionUpdates() {
+        getParentFragmentManager().setFragmentResultListener(
+                MainActivity.RESULT_PERMISSIONS_UPDATED,
+                getViewLifecycleOwner(),
+                (requestKey, result) -> applyPermissionState()
+        );
+    }
+
     private void loadReportContext() {
+        if (!applyPermissionState()) {
+            return;
+        }
+
         statusText.setText("Loading report data...");
         syncBadgeText.setText("Live API");
         exportButton.setEnabled(false);
@@ -131,6 +150,7 @@ public class ReportsFragment extends Fragment {
                 }
 
                 ApiPlant plant = getSelectedPlant(body.getData().getPlants());
+                websiteRepository.savePermissions(body.getData().getPermissions());
                 if (plant == null) {
                     plantText.setText("No Plant");
                     statusText.setText("Assign or select a plant to view reports.");
@@ -271,8 +291,35 @@ public class ReportsFragment extends Fragment {
         avgPhValueText.setText(formatAverage(extractAverage(filteredRows, true)));
         avgTdsValueText.setText(formatAverage(extractAverage(filteredRows, false)));
 
-        exportButton.setEnabled(getScopeCount() > 0);
+        boolean canExport = websiteRepository.hasPermission(PermissionManager.EXPORT_TO_CSV);
+        exportButton.setEnabled(canExport && getScopeCount() > 0);
         exportButton.setText("Export");
+        if (!canExport) {
+            statusText.setText("CSV export is disabled by admin for this member.");
+        }
+    }
+
+    private boolean applyPermissionState() {
+        boolean canAccessReports = websiteRepository.hasPermission(PermissionManager.ACCESS_REPORTS_MODULE);
+        boolean canExport = websiteRepository.hasPermission(PermissionManager.EXPORT_TO_CSV);
+
+        exportButton.setEnabled(canAccessReports && canExport && getScopeCount() > 0);
+        recordsActionText.setVisibility(canExport ? View.VISIBLE : View.GONE);
+
+        if (!canAccessReports) {
+            statusText.setText("Reports access is disabled by admin.");
+            syncBadgeText.setText("Permission Off");
+            emptyStateText.setVisibility(View.VISIBLE);
+            emptyStateText.setText("Ask your admin to enable reports access for this account.");
+            rowsContainer.removeAllViews();
+            return false;
+        }
+
+        if (!canExport) {
+            statusText.setText("CSV export is disabled by admin for this member.");
+        }
+
+        return true;
     }
 
     private void renderRows() {
@@ -305,6 +352,11 @@ public class ReportsFragment extends Fragment {
     }
 
     private void onExportClicked() {
+        if (!websiteRepository.hasPermission(PermissionManager.EXPORT_TO_CSV)) {
+            Toast.makeText(requireContext(), "CSV export is disabled by admin.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         int count = getScopeCount();
         if (count <= 0) {
             Toast.makeText(requireContext(), "No rows available for export.", Toast.LENGTH_SHORT).show();

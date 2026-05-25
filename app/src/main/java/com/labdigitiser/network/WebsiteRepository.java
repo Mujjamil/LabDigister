@@ -2,6 +2,7 @@ package com.labdigitiser.network;
 
 import android.content.Context;
 
+import com.google.gson.JsonElement;
 import com.labdigitiser.network.model.ApiDashboardData;
 import com.labdigitiser.network.model.ApiLocation;
 import com.labdigitiser.network.model.ApiParameter;
@@ -34,6 +35,18 @@ public class WebsiteRepository {
 
     public void saveAuthToken(String token) {
         sessionStore.saveAuthToken(token);
+    }
+
+    public void savePermissions(JsonElement permissions) {
+        sessionStore.savePermissions(permissions);
+    }
+
+    public String getPermissionsJson() {
+        return sessionStore.getPermissionsJson();
+    }
+
+    public boolean hasPermission(String key) {
+        return sessionStore.hasPermission(key);
     }
 
     public boolean hasActiveSession() {

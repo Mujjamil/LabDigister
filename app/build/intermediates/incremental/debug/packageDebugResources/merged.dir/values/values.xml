@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="http://schemas.android.com/tools">
+    <array name="com_google_android_gms_fonts_certs">
+        <item>@array/com_google_android_gms_fonts_certs_dev</item>
+        <item>@array/com_google_android_gms_fonts_certs_prod</item>
+    </array>
+    <string-array name="com_google_android_gms_fonts_certs_dev">
+        <item>MIIDezCCAmOgAwIBAgIJANWFuGQ0M9JiMA0GCSqGSIb3DQEBCwUAMFoxCzAJBgNVBAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRYwFAYDVQQHDA1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKDAtHb29nbGUgSW5jLjAeFw0xMzA4MDcyMzA4MzJaFw0zMzA4MDIyMzA4MzJaMFoxCzAJBgNVBAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRYwFAYDVQQHDA1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKDAtHb29nbGUgSW5jLjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL1VfGHTuK0jBEEuDytyrWB4s4x8xP3RkrmA1j8iMY0M+YjWbR8F9nwV6A40a0x1M9nZ9U3Q4vGm9fN1yYV8Y7M5dcwW1VhjuA6LhL2x5PSkqA6q0dJ0M0lMZL8h2V6jR0wM6VdM4nGfuwl0lZ4A0Qn8sH2B3G7F6mKXWQ9wV2qP0oNQkz0b9Q7m5S4qkX5SxwL0P5vVQhQ4W9lFQn1lK6w2A0T9Q0rM7yV9KxVg0m2RjY3lYwqL1x0N3h3E4G5k6l7m8n9o0p1q2r3s4t5u6v7w8x9y0zAgMBAAGjUDBOMB0GA1UdDgQWBBT7tJY5T2r8j04YfGLwRoTSesFi4TAfBgNVHSMEGDAWgBT7tJY5T2r8j04YfGLwRoTSesFi4TAMBgNVHRMEBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBAQAjm2aVTL7QG9Nw6vN9h0WlYv9xY7vE2lL8z8a1Q4dX6J7v4n2hG5kL1sP9mD3f8V2pQ6nY0xK4rN9gT3vL8jQ2mE6pW1kR7tY4nP8qA3mZ9pT5wL2gF7kN1vD4sQ8hM2nJ6bR0tW4yP8uC2eF6iH0lK4oN8qR2tV6xZ0bC4dF8gJ2lM6pQ0tU4xY8bB2eF6hJ0lN4pR8tV2xZ6bD0fH4jL8nP2rT6vX0zB4dH8lL2pP6tT0xV4z</item>
+    </string-array>
+    <string-array name="com_google_android_gms_fonts_certs_prod">
+        <item>MIIDfjCCAmagAwIBAgIBATANBgkqhkiG9w0BAQsFADBbMQswCQYDVQQGEwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNTW91bnRhaW4gVmlldzEVMBMGA1UECgwMR29vZ2xlIExMQzAeFw0xNzA4MjMxNzQxMDNaFw0zNzA4MTgxNzQxMDNaMFsxCzAJBgNVBAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRYwFAYDVQQHDA1Nb3VudGFpbiBWaWV3MRUwEwYDVQQKDAxHb29nbGUgTExDMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApC3eZB+6sQ6w5HjvQ8P3Y8wJ7n1xL7xK9L2m2g0sV4fP8uQ3h6pW2rT5vY8cB1eD4gH7jK0mN3pQ6tR9vU2xW5zY8bA1dC4fG7iJ0lM3oP6rS9uV2xY5zB8eC1fD4gG7jJ0mN3pQ6tR9vU2xW5zY8bA1dC4fG7iJ0lM3oP6rS9uV2xY5zB8eC1fD4gG7jJ0mN3pQIDAQABo1AwTjAdBgNVHQ4EFgQUv1wW1h3u8Y8j9sK2l4h5j6n7o8kwHwYDVR0jBBgwFoAUv1wW1h3u8Y8j9sK2l4h5j6n7o8kwDAYDVR0TBAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAT2l4x6o8p0q2r4s6u8w0y2a4c6e8g0i2k4m6o8q0s2u4w6y8a0c2e4g6i8k0m2o4q6s8u0w2y4a6c8e0g2i4k6m8o0q2s4u6w8y0a2c4e6g8i0k2m4o6q8s0u2w4y6</item>
+    </string-array>
+    <color name="avatar_green">#3E82FF</color>
+    <color name="border_soft">#D8E2F2</color>
+    <color name="brand_dark">#0F1B36</color>
+    <color name="brand_green">#3E82FF</color>
+    <color name="brand_green_soft">#E8F0FF</color>
+    <color name="header_label">#9DBBFF</color>
+    <color name="login_border">#80CAD7F0</color>
+    <color name="login_brand_mint">#4A86FF</color>
+    <color name="login_brand_mint_muted">#9DBBFF</color>
+    <color name="login_card_border">#4DCAD7F0</color>
+    <color name="login_divider">#4DCAD7F0</color>
+    <color name="login_footer_text">#697A9B</color>
+    <color name="login_header_dark">#101B36</color>
+    <color name="login_hint">#6F7E9B</color>
+    <color name="login_role_active_bg">#1A4A86FF</color>
+    <color name="login_role_active_border">#334A86FF</color>
+    <color name="login_screen_base">#F4F8FF</color>
+    <color name="login_subtitle">#B3C5EB</color>
+    <color name="login_text_primary">#171D1B</color>
+    <color name="login_text_secondary">#25314D</color>
+    <color name="nav_item_active">#3E82FF</color>
+    <color name="nav_item_inactive">#9AB6EC</color>
+    <color name="screen_background">#F4F8FF</color>
+    <color name="status_danger">#DA4D43</color>
+    <color name="status_danger_bg">#FDE3E0</color>
+    <color name="status_info">#2E7DF6</color>
+    <color name="status_info_bg">#E3EEFF</color>
+    <color name="status_pending">#C99718</color>
+    <color name="status_pending_bg">#FFF3CF</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_alt">#F3F7FF</color>
+    <color name="text_dark">#1C2320</color>
+    <color name="text_hint">#A4AFBF</color>
+    <color name="text_muted">#6F7E9B</color>
+    <string name="add_new_entry">Add New Entry</string>
+    <string name="api_ready_waiting_message">Android client is configured for the live Lab Digitiser API and is ready to use JWT-backed endpoints from the website backend.</string>
+    <string name="app_name">Lab Digitiser</string>
+    <string name="email_address">EMAIL ADDRESS</string>
+    <string name="email_hint">e.g. aditya@example.com</string>
+    <string name="login">Login</string>
+    <string name="new_entry">New Entry</string>
+    <string name="password">Password</string>
+    <string name="sign_in_prompt">Sign in to your account</string>
+    <string name="username">USERNAME</string>
+    <string name="username_hint">Username</string>
+    <string name="water_quality_monitor">Water Quality Monitor</string>
+    <string name="website_base_url">https://labdigitiser.nextin.space/api.php/</string>
+    <string name="welcome_back">Welcome back</string>
+    <style name="ChoicePill">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">28dp</item>
+        <item name="android:layout_margin">6dp</item>
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:background">@drawable/bg_chip_inactive</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:textColor">@color/brand_green</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="ChoicePillActive" parent="ChoicePill">
+        <item name="android:background">@drawable/bg_chip_active</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+    <style name="FilterChip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:layout_marginEnd">12dp</item>
+        <item name="android:background">@drawable/bg_chip_inactive</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="FilterChipActive" parent="FilterChip">
+        <item name="android:background">@drawable/bg_chip_active</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+    <style name="InputIcon">
+        <item name="android:layout_width">16dp</item>
+        <item name="android:layout_height">16dp</item>
+        <item name="android:tint">@color/text_muted</item>
+    </style>
+    <style name="InputShell">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">50dp</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingHorizontal">16dp</item>
+    </style>
+    <style name="InputShellSmall" parent="InputShell">
+        <item name="android:layout_height">48dp</item>
+    </style>
+    <style name="LabelText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/brand_green</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+    <style name="LoginFieldLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/brand_green</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+    <style name="LoginInputIcon">
+        <item name="android:layout_width">18dp</item>
+        <item name="android:layout_height">18dp</item>
+        <item name="android:tint">@color/login_hint</item>
+    </style>
+    <style name="LoginInputShell">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">50dp</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:background">@drawable/bg_login_input_exact</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+    <style name="LoginRoleChip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">17dp</item>
+        <item name="android:paddingEnd">17dp</item>
+        <item name="android:background">@drawable/bg_login_role_chip</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:textColor">@color/login_text_secondary</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="LoginRoleChipActive" parent="LoginRoleChip">
+        <item name="android:background">@drawable/bg_login_role_chip_active</item>
+        <item name="android:textColor">@color/brand_green</item>
+    </style>
+    <style name="MetricLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+    <style name="MetricUnit">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:layout_marginStart">6dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+    </style>
+    <style name="MetricValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_dark</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="ReportValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/brand_green</item>
+        <item name="android:textSize">38sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_marginTop">8dp</item>
+    </style>
+    <style name="SectionTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.1</item>
+    </style>
+    <style name="TableCell">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_dark</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="TableCellCenter" parent="TableCell">
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="TableHeaderCell">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textSize">10sp</item>
+    </style>
+    <style name="TableHeaderCellCenter" parent="TableHeaderCell">
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="TableStatusCell">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_table_status_synced</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingVertical">4dp</item>
+        <item name="android:textColor">@color/brand_green</item>
+        <item name="android:textSize">10sp</item>
+    </style>
+    <style name="TextAppearance.LabDigitiser.BottomNav" parent="TextAppearance.AppCompat.Caption">
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Theme.LabDigitiser" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand_green</item>
+        <item name="colorPrimaryVariant">@color/brand_dark</item>
+        <item name="colorSecondary">@color/brand_green</item>
+        <item name="android:statusBarColor" ns1:targetApi="l">@color/brand_dark</item>
+        <item name="android:navigationBarColor">@android:color/white</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/screen_background</item>
+    </style>
+    <style name="UnitBox" parent="ValueBox">
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+    <style name="ValueBox">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_input_small</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingHorizontal">10dp</item>
+    </style>
+    <style name="Widget.LabDigitiser.ChoiceChip" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="chipBackgroundColor">@color/surface_alt</item>
+        <item name="chipCornerRadius">18dp</item>
+        <item name="chipStrokeColor">@color/border_soft</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/text_muted</item>
+    </style>
+    <style name="Widget.LabDigitiser.ChoiceChipActive" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="chipBackgroundColor">@color/brand_green_soft</item>
+        <item name="chipCornerRadius">18dp</item>
+        <item name="chipStrokeColor">@color/brand_green</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/brand_green</item>
+    </style>
+    <style name="Widget.LabDigitiser.ExportButton" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/brand_green_soft</item>
+        <item name="cornerRadius">10dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/brand_dark</item>
+        <item name="android:fontFamily">@font/plusjakartasans_extrabold</item>
+        <item name="iconGravity">textEnd</item>
+        <item name="iconTint">@color/brand_dark</item>
+    </style>
+    <style name="Widget.LabDigitiser.LoginButton" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/brand_green</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">16sp</item>
+        <item name="icon">@drawable/ic_arrow_right_small</item>
+        <item name="iconGravity">textEnd</item>
+        <item name="iconPadding">8dp</item>
+        <item name="iconTint">@android:color/white</item>
+        <item name="elevation">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+    <style name="Widget.LabDigitiser.OutlineButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="strokeColor">@color/brand_green</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/brand_green</item>
+    </style>
+    <style name="Widget.LabDigitiser.PrimaryButton" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/brand_green</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="iconGravity">textEnd</item>
+    </style>
+</resources>

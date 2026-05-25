@@ -3060,11 +3060,13 @@ drawable btn_radio_off_mtrl
 drawable btn_radio_off_to_on_mtrl_animation
 drawable btn_radio_on_mtrl
 drawable btn_radio_on_to_off_mtrl_animation
+drawable database
 drawable design_fab_background
 drawable design_ic_visibility
 drawable design_ic_visibility_off
 drawable design_password_eye
 drawable design_snackbar_background
+drawable export
 drawable ic_arrow_back_black_24
 drawable ic_arrow_right_small
 drawable ic_briefcase_outline
@@ -3094,6 +3096,8 @@ drawable ic_nav_profile
 drawable ic_nav_reports
 drawable ic_search_black_24
 drawable ic_user_outline
+drawable img
+drawable img_1
 drawable indeterminate_static
 drawable m3_avd_hide_password
 drawable m3_avd_show_password
@@ -3167,10 +3171,13 @@ drawable notification_template_icon_bg
 drawable notification_template_icon_low_bg
 drawable notification_tile_bg
 drawable notify_panel_notification_icon_bg
+drawable shield
 drawable test_level_drawable
 drawable tooltip_frame_dark
 drawable tooltip_frame_light
+drawable user
 font plus_jakarta_sans
+font plusjakartasans_extrabold
 id ALT
 id BOTTOM_END
 id BOTTOM_START
@@ -3442,6 +3449,7 @@ id login_bottom_gradient
 id login_button
 id login_email
 id login_password
+id login_password_toggle
 id login_scroll
 id m3_side_sheet
 id marquee

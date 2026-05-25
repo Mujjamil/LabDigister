@@ -73,6 +73,7 @@ public class ProfileFragment extends Fragment {
                 }
 
                 ApiSessionData data = body.getData();
+                websiteRepository.savePermissions(data.getPermissions());
                 ApiUser user = data.getUser();
                 List<ApiPlant> plants = data.getPlants();
 

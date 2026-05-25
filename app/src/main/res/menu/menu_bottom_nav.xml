@@ -3,7 +3,8 @@
     <item
         android:id="@+id/nav_home"
         android:icon="@drawable/ic_nav_home"
-        android:title="Home" />
+        android:title="Home"
+        />
     <item
         android:id="@+id/nav_entries"
         android:icon="@drawable/ic_nav_entries"

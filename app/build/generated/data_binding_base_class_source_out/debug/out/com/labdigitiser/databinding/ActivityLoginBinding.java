@@ -43,6 +43,9 @@ public final class ActivityLoginBinding implements ViewBinding {
   public final EditText loginPassword;
 
   @NonNull
+  public final ImageView loginPasswordToggle;
+
+  @NonNull
   public final NestedScrollView loginScroll;
 
   @NonNull
@@ -54,8 +57,9 @@ public final class ActivityLoginBinding implements ViewBinding {
   private ActivityLoginBinding(@NonNull ConstraintLayout rootView, @NonNull TextView footer,
       @NonNull LinearLayout header, @NonNull View loginBottomGradient,
       @NonNull MaterialButton loginButton, @NonNull EditText loginEmail,
-      @NonNull EditText loginPassword, @NonNull NestedScrollView loginScroll,
-      @NonNull View topSection, @NonNull ImageView topWatermark) {
+      @NonNull EditText loginPassword, @NonNull ImageView loginPasswordToggle,
+      @NonNull NestedScrollView loginScroll, @NonNull View topSection,
+      @NonNull ImageView topWatermark) {
     this.rootView = rootView;
     this.footer = footer;
     this.header = header;
@@ -63,6 +67,7 @@ public final class ActivityLoginBinding implements ViewBinding {
     this.loginButton = loginButton;
     this.loginEmail = loginEmail;
     this.loginPassword = loginPassword;
+    this.loginPasswordToggle = loginPasswordToggle;
     this.loginScroll = loginScroll;
     this.topSection = topSection;
     this.topWatermark = topWatermark;
@@ -131,6 +136,12 @@ public final class ActivityLoginBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.login_password_toggle;
+      ImageView loginPasswordToggle = ViewBindings.findChildViewById(rootView, id);
+      if (loginPasswordToggle == null) {
+        break missingId;
+      }
+
       id = R.id.login_scroll;
       NestedScrollView loginScroll = ViewBindings.findChildViewById(rootView, id);
       if (loginScroll == null) {
@@ -150,8 +161,8 @@ public final class ActivityLoginBinding implements ViewBinding {
       }
 
       return new ActivityLoginBinding((ConstraintLayout) rootView, footer, header,
-          loginBottomGradient, loginButton, loginEmail, loginPassword, loginScroll, topSection,
-          topWatermark);
+          loginBottomGradient, loginButton, loginEmail, loginPassword, loginPasswordToggle,
+          loginScroll, topSection, topWatermark);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

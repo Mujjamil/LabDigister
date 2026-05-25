@@ -67,6 +67,8 @@ drawable bg_tab_shell
 drawable bg_table_status_pending
 drawable bg_table_status_synced
 drawable bg_top_blob
+drawable database
+drawable export
 drawable ic_arrow_right_small
 drawable ic_briefcase_outline
 drawable ic_eye_outline
@@ -78,7 +80,12 @@ drawable ic_nav_home
 drawable ic_nav_profile
 drawable ic_nav_reports
 drawable ic_user_outline
+drawable img
+drawable img_1
+drawable shield
+drawable user
 font plus_jakarta_sans
+font plusjakartasans_extrabold
 id bottom_nav
 id button_download_export
 id button_logout
@@ -109,6 +116,7 @@ id login_bottom_gradient
 id login_button
 id login_email
 id login_password
+id login_password_toggle
 id login_scroll
 id metric_bod
 id metric_cod

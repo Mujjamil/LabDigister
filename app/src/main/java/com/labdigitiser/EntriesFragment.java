@@ -202,6 +202,7 @@ public class EntriesFragment extends Fragment {
                 }
 
                 ApiSessionData data = body.getData();
+                websiteRepository.savePermissions(data.getPermissions());
                 currentUser = data.getUser();
                 bindSessionData(data);
                 setLoadingState(false, "Member workflow loaded.");

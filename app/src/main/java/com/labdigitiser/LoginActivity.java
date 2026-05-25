@@ -102,6 +102,7 @@ public class LoginActivity extends AppCompatActivity {
                 }
 
                 websiteRepository.saveAuthToken(loginData.getToken());
+                websiteRepository.savePermissions(loginData.getPermissions());
                 saveDefaultPlant(loginData.getPlants());
                 openMain();
             }
