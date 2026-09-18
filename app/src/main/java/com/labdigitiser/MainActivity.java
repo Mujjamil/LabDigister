@@ -1,5 +1,6 @@
 package com.labdigitiser;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -111,6 +112,9 @@ public class MainActivity extends AppCompatActivity {
                 isPermissionRefreshInFlight = false;
                 ApiResponse<ApiSessionData> body = response.body();
                 if (!response.isSuccessful() || body == null || !body.isSuccess() || body.getData() == null) {
+                    if (response.code() == 401 || response.code() == 403) {
+                        handleExpiredSession();
+                    }
                     return;
                 }
 
@@ -150,5 +154,13 @@ public class MainActivity extends AppCompatActivity {
             return latestPermissions != null;
         }
         return !previousPermissions.equals(latestPermissions);
+    }
+
+    private void handleExpiredSession() {
+        websiteRepository.clearSession();
+        Toast.makeText(this, "Session expired. Please sign in again.", Toast.LENGTH_LONG).show();
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
     }
 }

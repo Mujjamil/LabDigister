@@ -52,11 +52,12 @@
     <string name="login">Login</string>
     <string name="new_entry">New Entry</string>
     <string name="password">Password</string>
+    <string name="processr">By ProcessPlantAI</string>
     <string name="sign_in_prompt">Sign in to your account</string>
     <string name="username">USERNAME</string>
     <string name="username_hint">Username</string>
-    <string name="water_quality_monitor">Water Quality Monitor</string>
-    <string name="website_base_url">https://labdigitiser.nextin.space/api.php/</string>
+    <string name="water_quality_monitor">Water Quality Monitoring System</string>
+    <string name="website_base_url">https://labdigitiser.nextin.space/</string>
     <string name="welcome_back">Welcome back</string>
     <style name="ChoicePill">
         <item name="android:layout_width">0dp</item>

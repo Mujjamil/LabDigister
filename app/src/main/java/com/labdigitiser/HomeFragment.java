@@ -105,6 +105,9 @@ public class HomeFragment extends Fragment {
                 ApiUser user = data.getUser();
                 List<ApiPlant> plants = data.getPlants();
                 ApiPlant selectedPlant = getSelectedPlant(plants);
+                if (selectedPlant != null) {
+                    websiteRepository.selectPlant(String.valueOf(selectedPlant.getId()), selectedPlant.getPlantName());
+                }
 
                 String displayName = user != null ? safeText(user.getName(), "User") : "User";
                 userNameText.setText(displayName);

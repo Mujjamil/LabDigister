@@ -52,6 +52,10 @@
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/layout/include_report_record_row.xml"
     },
     {
+        "merged": "com.labdigitiser.app-mergeDebugResources-30:/layout/activity_login.xml",
+        "source": "com.labdigitiser.app-main-33:/layout/activity_login.xml"
+    },
+    {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-mergeDebugResources-30:/layout/include_metric_card.xml",
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/layout/include_metric_card.xml"
     },
@@ -82,10 +86,6 @@
     {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-mergeDebugResources-30:/layout/include_recent_entry_row.xml",
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/layout/include_recent_entry_row.xml"
-    },
-    {
-        "merged": "com.labdigitiser.app-mergeDebugResources-30:/layout/activity_main.xml",
-        "source": "com.labdigitiser.app-main-33:/layout/activity_main.xml"
     },
     {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-mergeDebugResources-30:/layout/fragment_reports.xml",

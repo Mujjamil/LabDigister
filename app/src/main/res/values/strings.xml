@@ -13,6 +13,6 @@
     <string name="email_address">EMAIL ADDRESS</string>
     <string name="email_hint">e.g. aditya@example.com</string>
     <string name="add_new_entry">Add New Entry</string>
-    <string name="website_base_url">https://labdigitiser.nextin.space/api.php/</string>
+    <string name="website_base_url">https://labdigitiser.nextin.space/</string>
     <string name="api_ready_waiting_message">Android client is configured for the live Lab Digitiser API and is ready to use JWT-backed endpoints from the website backend.</string>
 </resources>

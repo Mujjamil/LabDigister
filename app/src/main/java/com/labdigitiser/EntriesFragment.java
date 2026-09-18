@@ -83,6 +83,9 @@ public class EntriesFragment extends Fragment {
 
     private ApiUser currentUser;
     private int currentStep = 1;
+    private boolean isBindingPlants;
+    private boolean isLoadingPlantData;
+    private String loadingPlantId;
 
     @Nullable
     @Override
@@ -147,13 +150,14 @@ public class EntriesFragment extends Fragment {
         plantsSpinner.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(android.widget.AdapterView<?> parent, View view, int position, long id) {
+                if (isBindingPlants) {
+                    return;
+                }
                 ApiPlant plant = getSelectedPlant();
                 if (plant == null) {
                     return;
                 }
-                websiteRepository.selectPlant(String.valueOf(plant.getId()), plant.getPlantName());
-                headerSubtitleText.setText("Selected plant: " + plant.getCompanyName() + " / " + plant.getPlantName());
-                loadLocationsAndParameters();
+                handleSelectedPlantChanged(plant);
             }
 
             @Override
@@ -248,19 +252,21 @@ public class EntriesFragment extends Fragment {
                 android.R.layout.simple_spinner_dropdown_item,
                 labels
         );
+        isBindingPlants = true;
         plantsSpinner.setAdapter(adapter);
 
         if (!plants.isEmpty()) {
             plantsSpinner.setSelection(selectedIndex);
             ApiPlant plant = plants.get(selectedIndex);
-            websiteRepository.selectPlant(String.valueOf(plant.getId()), plant.getPlantName());
             if (plants.size() > 1) {
                 headerSubtitleText.setText("Select the working plant first, then follow the website's 5-step entry flow.");
             } else {
                 headerSubtitleText.setText("Assigned plant ready. Follow the website's 5-step entry flow.");
             }
-            loadLocationsAndParameters();
+            isBindingPlants = false;
+            handleSelectedPlantChanged(plant);
         } else {
+            isBindingPlants = false;
             headerSubtitleText.setText("No plants assigned to this member.");
             locations.clear();
             parameters.clear();
@@ -269,16 +275,31 @@ public class EntriesFragment extends Fragment {
         }
     }
 
+    private void handleSelectedPlantChanged(ApiPlant plant) {
+        websiteRepository.selectPlant(String.valueOf(plant.getId()), plant.getPlantName());
+        headerSubtitleText.setText("Selected plant: " + plant.getCompanyName() + " / " + plant.getPlantName());
+        loadLocationsAndParameters();
+    }
+
     private void loadLocationsAndParameters() {
-        if (websiteRepository.getSelectedPlantId() == null) {
+        String plantId = websiteRepository.getSelectedPlantId();
+        if (plantId == null) {
             return;
         }
 
+        loadingPlantId = plantId;
+        locations.clear();
+        parameters.clear();
+        bindLocations();
+        bindParameterRows();
         setLoadingState(true, "Loading plant locations...");
         websiteRepository.getPlantLocations().enqueue(new Callback<ApiResponse<List<ApiLocation>>>() {
             @Override
             public void onResponse(Call<ApiResponse<List<ApiLocation>>> call, Response<ApiResponse<List<ApiLocation>>> response) {
                 if (!isAdded()) {
+                    return;
+                }
+                if (!isCurrentPlantRequest(plantId)) {
                     return;
                 }
 
@@ -293,12 +314,15 @@ public class EntriesFragment extends Fragment {
                     locations.addAll(body.getData());
                 }
                 bindLocations();
-                loadParameters();
+                loadParameters(plantId);
             }
 
             @Override
             public void onFailure(Call<ApiResponse<List<ApiLocation>>> call, Throwable t) {
                 if (!isAdded()) {
+                    return;
+                }
+                if (!isCurrentPlantRequest(plantId)) {
                     return;
                 }
                 setLoadingState(false, t.getMessage());
@@ -324,12 +348,15 @@ public class EntriesFragment extends Fragment {
         }
     }
 
-    private void loadParameters() {
+    private void loadParameters(String plantId) {
         setLoadingState(true, "Loading parameters...");
         websiteRepository.getPlantParameters().enqueue(new Callback<ApiResponse<List<ApiParameter>>>() {
             @Override
             public void onResponse(Call<ApiResponse<List<ApiParameter>>> call, Response<ApiResponse<List<ApiParameter>>> response) {
                 if (!isAdded()) {
+                    return;
+                }
+                if (!isCurrentPlantRequest(plantId)) {
                     return;
                 }
 
@@ -350,6 +377,9 @@ public class EntriesFragment extends Fragment {
             @Override
             public void onFailure(Call<ApiResponse<List<ApiParameter>>> call, Throwable t) {
                 if (!isAdded()) {
+                    return;
+                }
+                if (!isCurrentPlantRequest(plantId)) {
                     return;
                 }
                 setLoadingState(false, t.getMessage());
@@ -430,6 +460,10 @@ public class EntriesFragment extends Fragment {
     }
 
     private void handleStepOneNext() {
+        if (isLoadingPlantData) {
+            Toast.makeText(requireContext(), "Please wait until plant data finishes loading.", Toast.LENGTH_SHORT).show();
+            return;
+        }
         if (plants.isEmpty()) {
             Toast.makeText(requireContext(), "No plants assigned.", Toast.LENGTH_SHORT).show();
             return;
@@ -508,10 +542,20 @@ public class EntriesFragment extends Fragment {
     }
 
     private void submitReading() {
+        if (isLoadingPlantData) {
+            Toast.makeText(requireContext(), "Please wait until plant data finishes loading.", Toast.LENGTH_SHORT).show();
+            return;
+        }
         ApiPlant plant = getSelectedPlant();
         ApiLocation location = getSelectedLocation();
         if (plant == null || location == null) {
             Toast.makeText(requireContext(), "Plant or location missing.", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        if (!isValidDate(valueOf(dateEdit)) || !isValidTime(valueOf(timeEdit))) {
+            Toast.makeText(requireContext(), "Check the date and time before submitting.", Toast.LENGTH_LONG).show();
+            showStep(2);
             return;
         }
 
@@ -590,6 +634,12 @@ public class EntriesFragment extends Fragment {
                 }
                 continue;
             }
+            if (!isValidDecimal(value)) {
+                if (strict) {
+                    input.setError("Enter a valid number");
+                }
+                continue;
+            }
             values.add(new CreateReadingRequest.ParameterValueRequest(parameter.getId(), value));
         }
         return values;
@@ -636,10 +686,21 @@ public class EntriesFragment extends Fragment {
     }
 
     private void setLoadingState(boolean loading, String message) {
+        isLoadingPlantData = loading;
         reloadButton.setEnabled(!loading);
+        stepOneNextButton.setEnabled(!loading);
+        stepTwoNextButton.setEnabled(!loading);
+        stepThreeNextButton.setEnabled(!loading);
         stepFourNextButton.setEnabled(!loading);
         statusText.setText(message);
         parameterEmptyText.setText(loading ? "Loading parameters..." : parameterEmptyText.getText());
+    }
+
+    private boolean isCurrentPlantRequest(String plantId) {
+        String selectedPlantId = websiteRepository.getSelectedPlantId();
+        return plantId != null
+                && plantId.equals(loadingPlantId)
+                && plantId.equals(selectedPlantId);
     }
 
     private String formatUnit(String unit) {
@@ -696,6 +757,15 @@ public class EntriesFragment extends Fragment {
             int hour = Integer.parseInt(parts[0]);
             int minute = Integer.parseInt(parts[1]);
             return hour >= 0 && hour <= 23 && minute >= 0 && minute <= 59;
+        } catch (Exception exception) {
+            return false;
+        }
+    }
+
+    private boolean isValidDecimal(String value) {
+        try {
+            Double.parseDouble(value);
+            return true;
         } catch (Exception exception) {
             return false;
         }

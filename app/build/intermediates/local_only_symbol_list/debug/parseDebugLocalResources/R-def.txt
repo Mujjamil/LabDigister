@@ -236,6 +236,7 @@ string email_hint
 string login
 string new_entry
 string password
+string processr
 string sign_in_prompt
 string username
 string username_hint

@@ -12,7 +12,7 @@ android {
         targetSdk 34
         versionCode 1
         versionName "1.0"
-        buildConfigField "String", "LABDIGITISER_BASE_URL", "\"https://labdigitiser.nextin.space/api.php/\""
+        buildConfigField "String", "LABDIGITISER_BASE_URL", "\"https://labdigitiser.nextin.space/\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

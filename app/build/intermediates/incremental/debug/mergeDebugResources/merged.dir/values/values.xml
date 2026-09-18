@@ -2166,6 +2166,7 @@
     <string name="path_password_eye_mask_strike_through" translatable="false">M2,4.27 L19.73,22 L22.27,19.46 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
     <string name="path_password_eye_mask_visible" translatable="false">M2,4.27 L2,4.27 L4.54,1.73 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
     <string name="path_password_strike_through" translatable="false">M3.27,4.27 L19.74,20.74</string>
+    <string name="processr">By ProcessPlantAI</string>
     <string name="search_menu_title">Search</string>
     <string name="searchbar_scrolling_view_behavior" translatable="false">
     com.google.android.material.search.SearchBar$ScrollingViewBehavior
@@ -2178,8 +2179,8 @@
     <string name="status_bar_notification_info_overflow">999+</string>
     <string name="username">USERNAME</string>
     <string name="username_hint">Username</string>
-    <string name="water_quality_monitor">Water Quality Monitor</string>
-    <string name="website_base_url">https://labdigitiser.nextin.space/api.php/</string>
+    <string name="water_quality_monitor">Water Quality Monitoring System</string>
+    <string name="website_base_url">https://labdigitiser.nextin.space/</string>
     <string name="welcome_back">Welcome back</string>
     <style name="AlertDialog.AppCompat" parent="Base.AlertDialog.AppCompat"/>
     <style name="AlertDialog.AppCompat.Light" parent="Base.AlertDialog.AppCompat.Light"/>

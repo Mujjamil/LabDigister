@@ -14,8 +14,13 @@ import com.labdigitiser.network.WebsiteRepository;
 import com.labdigitiser.network.model.ApiLoginData;
 import com.labdigitiser.network.model.ApiPlant;
 import com.labdigitiser.network.model.ApiResponse;
+import com.labdigitiser.network.model.ApiSessionData;
 
 import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -29,14 +34,13 @@ public class LoginActivity extends AppCompatActivity {
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         websiteRepository = new WebsiteRepository(this);
-
-        if (websiteRepository.hasActiveSession()) {
-            openMain();
-            return;
-        }
-
         bindPasswordToggle();
         binding.loginButton.setOnClickListener(v -> attemptLogin());
+
+        if (websiteRepository.hasActiveSession()) {
+            verifySavedSession();
+            return;
+        }
     }
 
     private void bindPasswordToggle() {
@@ -75,11 +79,11 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         binding.loginButton.setEnabled(false);
-        websiteRepository.login(username, password).enqueue(new retrofit2.Callback<ApiResponse<ApiLoginData>>() {
+        websiteRepository.login(username, password).enqueue(new Callback<ApiResponse<ApiLoginData>>() {
             @Override
             public void onResponse(
-                    retrofit2.Call<ApiResponse<ApiLoginData>> call,
-                    retrofit2.Response<ApiResponse<ApiLoginData>> response
+                    Call<ApiResponse<ApiLoginData>> call,
+                    Response<ApiResponse<ApiLoginData>> response
             ) {
                 binding.loginButton.setEnabled(true);
 
@@ -91,16 +95,17 @@ public class LoginActivity extends AppCompatActivity {
                 }
 
                 ApiLoginData loginData = body.getData();
-                if (loginData.getUser() == null || !"member".equalsIgnoreCase(loginData.getUser().getRole())) {
+                if (!isValidMember(loginData)) {
                     websiteRepository.clearSession();
                     Toast.makeText(
                             LoginActivity.this,
-                            "This app is for member accounts only. Admin should use the website dashboard.",
+                            "This app is for active member accounts only. Admin should use the website dashboard.",
                             Toast.LENGTH_LONG
                     ).show();
                     return;
                 }
 
+                websiteRepository.clearSession();
                 websiteRepository.saveAuthToken(loginData.getToken());
                 websiteRepository.savePermissions(loginData.getPermissions());
                 saveDefaultPlant(loginData.getPlants());
@@ -108,11 +113,52 @@ public class LoginActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onFailure(retrofit2.Call<ApiResponse<ApiLoginData>> call, Throwable t) {
+            public void onFailure(Call<ApiResponse<ApiLoginData>> call, Throwable t) {
                 binding.loginButton.setEnabled(true);
                 Toast.makeText(LoginActivity.this, t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    private void verifySavedSession() {
+        binding.loginButton.setEnabled(false);
+        websiteRepository.getCurrentUser().enqueue(new Callback<ApiResponse<ApiSessionData>>() {
+            @Override
+            public void onResponse(
+                    Call<ApiResponse<ApiSessionData>> call,
+                    Response<ApiResponse<ApiSessionData>> response
+            ) {
+                binding.loginButton.setEnabled(true);
+                ApiResponse<ApiSessionData> body = response.body();
+                if (!response.isSuccessful() || body == null || !body.isSuccess() || body.getData() == null) {
+                    forceFreshLogin();
+                    return;
+                }
+
+                ApiSessionData sessionData = body.getData();
+                if (sessionData.getUser() == null
+                        || !sessionData.getUser().isActive()
+                        || !"member".equalsIgnoreCase(sessionData.getUser().getRole())) {
+                    forceFreshLogin();
+                    return;
+                }
+
+                websiteRepository.savePermissions(sessionData.getPermissions());
+                ensureSelectedPlantBelongsToSession(sessionData.getPlants());
+                openMain();
+            }
+
+            @Override
+            public void onFailure(Call<ApiResponse<ApiSessionData>> call, Throwable t) {
+                binding.loginButton.setEnabled(true);
+                forceFreshLogin();
+            }
+        });
+    }
+
+    private void forceFreshLogin() {
+        websiteRepository.clearSession();
+        Toast.makeText(this, "Please sign in again.", Toast.LENGTH_SHORT).show();
     }
 
     private void saveDefaultPlant(List<ApiPlant> plants) {
@@ -122,6 +168,31 @@ public class LoginActivity extends AppCompatActivity {
 
         ApiPlant firstPlant = plants.get(0);
         websiteRepository.selectPlant(String.valueOf(firstPlant.getId()), firstPlant.getPlantName());
+    }
+
+    private void ensureSelectedPlantBelongsToSession(List<ApiPlant> plants) {
+        if (plants == null || plants.isEmpty()) {
+            return;
+        }
+
+        String selectedPlantId = websiteRepository.getSelectedPlantId();
+        if (selectedPlantId != null) {
+            for (ApiPlant plant : plants) {
+                if (selectedPlantId.equals(String.valueOf(plant.getId()))) {
+                    return;
+                }
+            }
+        }
+
+        saveDefaultPlant(plants);
+    }
+
+    private boolean isValidMember(ApiLoginData loginData) {
+        return loginData.getToken() != null
+                && !loginData.getToken().trim().isEmpty()
+                && loginData.getUser() != null
+                && loginData.getUser().isActive()
+                && "member".equalsIgnoreCase(loginData.getUser().getRole());
     }
 
     private void openMain() {

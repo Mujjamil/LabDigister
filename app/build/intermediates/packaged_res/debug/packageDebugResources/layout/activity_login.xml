@@ -71,6 +71,19 @@
             android:textAllCaps="true"
             android:textColor="@color/login_brand_mint_muted"
             android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/plus_jakarta_sans"
+
+            android:letterSpacing="0.04"
+            android:text="@string/processr"
+            android:textStyle="bold"
+            android:textAllCaps="true"
+            android:textColor="@color/login_brand_mint_muted"
+            android:textSize="12sp" />
     </LinearLayout>
 
     <View

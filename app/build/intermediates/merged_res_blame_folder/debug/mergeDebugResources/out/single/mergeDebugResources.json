@@ -96,6 +96,10 @@
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/ic_arrow_right_small.xml"
     },
     {
+        "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable_export.xml.flat",
+        "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/export.xml"
+    },
+    {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable_bg_icon_circle_blue.xml.flat",
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/bg_icon_circle_blue.xml"
     },
@@ -142,6 +146,10 @@
     {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable_bg_table_status_pending.xml.flat",
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/bg_table_status_pending.xml"
+    },
+    {
+        "merged": "com.labdigitiser.app-debug-31:/layout_activity_login.xml.flat",
+        "source": "com.labdigitiser.app-main-33:/layout/activity_login.xml"
     },
     {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable_bg_logout_outline.xml.flat",
@@ -208,10 +216,6 @@
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/ic_logout_small.xml"
     },
     {
-        "merged": "com.labdigitiser.app-debug-31:/menu_menu_bottom_nav.xml.flat",
-        "source": "com.labdigitiser.app-main-33:/menu/menu_bottom_nav.xml"
-    },
-    {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/layout_include_value_row_tss.xml.flat",
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/layout/include_value_row_tss.xml"
     },
@@ -268,10 +272,6 @@
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/bg_top_blob.xml"
     },
     {
-        "merged": "com.labdigitiser.app-debug-31:/layout_activity_main.xml.flat",
-        "source": "com.labdigitiser.app-main-33:/layout/activity_main.xml"
-    },
-    {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable_ic_user_outline.xml.flat",
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/ic_user_outline.xml"
     },
@@ -300,12 +300,12 @@
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/layout/include_metric_card_tds.xml"
     },
     {
-        "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/layout_fragment_entries.xml.flat",
-        "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/layout/fragment_entries.xml"
-    },
-    {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/menu_menu_bottom_nav.xml.flat",
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/menu/menu_bottom_nav.xml"
+    },
+    {
+        "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/layout_fragment_entries.xml.flat",
+        "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/layout/fragment_entries.xml"
     },
     {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable_img.png.flat",
@@ -318,10 +318,6 @@
     {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable_bg_table_status_synced.xml.flat",
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/bg_table_status_synced.xml"
-    },
-    {
-        "merged": "com.labdigitiser.app-debug-31:/drawable_export.xml.flat",
-        "source": "com.labdigitiser.app-main-33:/drawable/export.xml"
     },
     {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable_bg_tab_shell.xml.flat",
