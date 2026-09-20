@@ -8,5 +8,5 @@ public final class BuildConfig {
   public static final String APPLICATION_ID = "com.labdigitiser.test";
   public static final String BUILD_TYPE = "debug";
   // Field from default config.
-  public static final String LABDIGITISER_BASE_URL = "https://labdigitiser.nextin.space/";
+  public static final String LABDIGITISER_BASE_URL = "https://labdigitiser.nextin.space/api.php/";
 }

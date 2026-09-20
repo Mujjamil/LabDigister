@@ -37,53 +37,13 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <FrameLayout
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:background="@drawable/bg_logo_badge">
-
-            <ImageView
-                android:layout_width="32dp"
-                android:layout_height="30dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_lab_drop"
-                app:tint="@color/login_brand_mint" />
-        </FrameLayout>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:fontFamily="@font/plusjakartasans_extrabold"
-            android:textStyle="normal"
-            android:text="@string/app_name"
-            android:textColor="@color/login_brand_mint"
-            android:textSize="30sp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:fontFamily="@font/plus_jakarta_sans"
-
-            android:letterSpacing="0.04"
-            android:text="@string/water_quality_monitor"
-            android:textAllCaps="true"
-            android:textColor="@color/login_brand_mint_muted"
-            android:textSize="12sp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:fontFamily="@font/plus_jakarta_sans"
-
-            android:letterSpacing="0.04"
-            android:text="@string/processr"
-            android:textStyle="bold"
-            android:textAllCaps="true"
-            android:textColor="@color/login_brand_mint_muted"
-            android:textSize="12sp" />
+        <ImageView
+            android:layout_width="206dp"
+            android:layout_height="150dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/app_name"
+            android:scaleType="fitCenter"
+            android:src="@drawable/lablogo" />
     </LinearLayout>
 
     <View

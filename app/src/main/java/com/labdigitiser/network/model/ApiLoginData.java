@@ -8,6 +8,9 @@ import java.util.List;
 public class ApiLoginData {
 
     private String token;
+    private String access_token;
+    private String jwt;
+    private String bearer_token;
     private String token_type;
     private int expires_in;
     private ApiUser user;
@@ -15,7 +18,19 @@ public class ApiLoginData {
     private List<ApiPlant> plants;
 
     public String getToken() {
-        return token;
+        if (hasValue(token)) {
+            return token.trim();
+        }
+        if (hasValue(access_token)) {
+            return access_token.trim();
+        }
+        if (hasValue(jwt)) {
+            return jwt.trim();
+        }
+        if (hasValue(bearer_token)) {
+            return bearer_token.trim();
+        }
+        return null;
     }
 
     public String getTokenType() {
@@ -40,5 +55,9 @@ public class ApiLoginData {
 
     public List<ApiPlant> getPlants() {
         return plants;
+    }
+
+    private boolean hasValue(String value) {
+        return value != null && !value.trim().isEmpty();
     }
 }

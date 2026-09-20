@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Lab Digitiser</string>
-    <string name="water_quality_monitor">Water Quality Monitoring System</string>
-    <string name="processr">By ProcessPlantAI</string>
     <string name="welcome_back">Welcome back</string>
     <string name="sign_in_prompt">Sign in to your account</string>
     <string name="username">USERNAME</string>
@@ -13,6 +11,6 @@
     <string name="email_address">EMAIL ADDRESS</string>
     <string name="email_hint">e.g. aditya@example.com</string>
     <string name="add_new_entry">Add New Entry</string>
-    <string name="website_base_url">https://labdigitiser.nextin.space/</string>
+    <string name="website_base_url">https://labdigitiser.nextin.space/api.php/</string>
     <string name="api_ready_waiting_message">Android client is configured for the live Lab Digitiser API and is ready to use JWT-backed endpoints from the website backend.</string>
 </resources>

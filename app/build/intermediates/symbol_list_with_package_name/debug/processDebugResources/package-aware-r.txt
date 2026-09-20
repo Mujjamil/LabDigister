@@ -1369,6 +1369,7 @@ color border_soft
 color brand_dark
 color brand_green
 color brand_green_soft
+color brand_teal
 color bright_foreground_disabled_material_dark
 color bright_foreground_disabled_material_light
 color bright_foreground_inverse_material_dark
@@ -3039,6 +3040,7 @@ drawable bg_input_small
 drawable bg_login_bottom_gradient
 drawable bg_login_card_glow
 drawable bg_login_input_exact
+drawable bg_login_logo_tile
 drawable bg_login_panel
 drawable bg_login_role_chip
 drawable bg_login_role_chip_active
@@ -3099,6 +3101,7 @@ drawable ic_user_outline
 drawable img
 drawable img_1
 drawable indeterminate_static
+drawable lablogo
 drawable m3_avd_hide_password
 drawable m3_avd_show_password
 drawable m3_bottom_sheet_drag_handle
@@ -4181,7 +4184,6 @@ string path_password_eye
 string path_password_eye_mask_strike_through
 string path_password_eye_mask_visible
 string path_password_strike_through
-string processr
 string search_menu_title
 string searchbar_scrolling_view_behavior
 string searchview_clear_text_content_description
@@ -4192,7 +4194,6 @@ string sign_in_prompt
 string status_bar_notification_info_overflow
 string username
 string username_hint
-string water_quality_monitor
 string website_base_url
 string welcome_back
 style AlertDialog_AppCompat

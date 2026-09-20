@@ -3,6 +3,8 @@ package com.labdigitiser.network;
 import android.content.Context;
 
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.labdigitiser.network.model.ApiDashboardData;
 import com.labdigitiser.network.model.ApiLocation;
 import com.labdigitiser.network.model.ApiParameter;
@@ -17,7 +19,9 @@ import com.labdigitiser.network.model.CreateReadingRequest;
 
 import java.util.List;
 
+import okhttp3.ResponseBody;
 import retrofit2.Call;
+import retrofit2.Response;
 
 public class WebsiteRepository {
 
@@ -31,6 +35,36 @@ public class WebsiteRepository {
 
     public Call<ApiResponse<ApiLoginData>> login(String email, String password) {
         return api.login(new ApiLoginRequest(email, password));
+    }
+
+    public String getErrorMessage(Response<?> response, String fallback) {
+        if (response == null) {
+            return fallback;
+        }
+
+        ResponseBody errorBody = response.errorBody();
+        if (errorBody == null) {
+            return fallback;
+        }
+
+        try {
+            JsonElement element = JsonParser.parseString(errorBody.string());
+            if (element != null && element.isJsonObject()) {
+                JsonObject object = element.getAsJsonObject();
+                String message = getNonEmptyString(object, "message");
+                if (message != null) {
+                    return message;
+                }
+                String error = getNonEmptyString(object, "error");
+                if (error != null) {
+                    return error;
+                }
+            }
+        } catch (Exception ignored) {
+            // Keep the user-facing fallback if the server returns non-JSON HTML.
+        }
+
+        return fallback;
     }
 
     public void saveAuthToken(String token) {
@@ -99,5 +133,14 @@ public class WebsiteRepository {
 
     public String getBaseUrl() {
         return com.labdigitiser.BuildConfig.LABDIGITISER_BASE_URL;
+    }
+
+    private String getNonEmptyString(JsonObject object, String key) {
+        if (object == null || key == null || !object.has(key) || object.get(key).isJsonNull()) {
+            return null;
+        }
+
+        String value = object.get(key).getAsString();
+        return value == null || value.trim().isEmpty() ? null : value.trim();
     }
 }

@@ -28,7 +28,7 @@ LabDigitiser is a specialized Android application designed for monitoring water 
 
 ## Live Website Connection
 
-The Android app is now wired for the live Lab Digitiser API at `https://labdigitiser.nextin.space/`.
+The Android app is now wired for the live Lab Digitiser API at `https://labdigitiser.nextin.space/api.php/`.
 
 ### Roles
 

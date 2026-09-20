@@ -8,6 +8,7 @@ color border_soft
 color brand_dark
 color brand_green
 color brand_green_soft
+color brand_teal
 color header_label
 color login_border
 color login_brand_mint
@@ -54,6 +55,7 @@ drawable bg_input_small
 drawable bg_login_bottom_gradient
 drawable bg_login_card_glow
 drawable bg_login_input_exact
+drawable bg_login_logo_tile
 drawable bg_login_panel
 drawable bg_login_role_chip
 drawable bg_login_role_chip_active
@@ -82,6 +84,7 @@ drawable ic_nav_reports
 drawable ic_user_outline
 drawable img
 drawable img_1
+drawable lablogo
 drawable shield
 drawable user
 font plus_jakarta_sans
@@ -236,11 +239,9 @@ string email_hint
 string login
 string new_entry
 string password
-string processr
 string sign_in_prompt
 string username
 string username_hint
-string water_quality_monitor
 string website_base_url
 string welcome_back
 style ChoicePill

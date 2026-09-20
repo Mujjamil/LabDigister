@@ -31,12 +31,12 @@
 21-->[androidx.core:core:1.13.0] /Users/mactm/.gradle/caches/transforms-4/906753b1313d0d6416aa8391cc212691/transformed/core-1.13.0/AndroidManifest.xml:28:18-86
 22        android:debuggable="true"
 23        android:extractNativeLibs="false"
-24        android:icon="@android:drawable/sym_def_app_icon"
-24-->/Users/mactm/Documents/New project/app/src/main/AndroidManifest.xml:8:9-58
+24        android:icon="@drawable/lablogo"
+24-->/Users/mactm/Documents/New project/app/src/main/AndroidManifest.xml:8:9-41
 25        android:label="@string/app_name"
 25-->/Users/mactm/Documents/New project/app/src/main/AndroidManifest.xml:9:9-41
-26        android:roundIcon="@android:drawable/sym_def_app_icon"
-26-->/Users/mactm/Documents/New project/app/src/main/AndroidManifest.xml:10:9-63
+26        android:roundIcon="@drawable/lablogo"
+26-->/Users/mactm/Documents/New project/app/src/main/AndroidManifest.xml:10:9-46
 27        android:supportsRtl="true"
 27-->/Users/mactm/Documents/New project/app/src/main/AndroidManifest.xml:11:9-35
 28        android:theme="@style/Theme.LabDigitiser" >

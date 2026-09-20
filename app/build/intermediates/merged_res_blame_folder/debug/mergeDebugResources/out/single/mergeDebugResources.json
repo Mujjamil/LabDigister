@@ -20,6 +20,10 @@
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/bg_login_watermark.xml"
     },
     {
+        "merged": "com.labdigitiser.app-debug-31:/drawable_lablogo.png.flat",
+        "source": "com.labdigitiser.app-main-33:/drawable/lablogo.png"
+    },
+    {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable_bg_green_dot.xml.flat",
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/bg_green_dot.xml"
     },
@@ -48,12 +52,12 @@
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/layout/fragment_profile.xml"
     },
     {
-        "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/layout_include_metric_card_bod.xml.flat",
-        "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/layout/include_metric_card_bod.xml"
-    },
-    {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/layout_include_metric_card_cod.xml.flat",
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/layout/include_metric_card_cod.xml"
+    },
+    {
+        "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/layout_include_metric_card_bod.xml.flat",
+        "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/layout/include_metric_card_bod.xml"
     },
     {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/layout_include_sheet_row_one.xml.flat",
@@ -68,16 +72,20 @@
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/ic_nav_reports.xml"
     },
     {
+        "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable_bg_login_logo_tile.xml.flat",
+        "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/bg_login_logo_tile.xml"
+    },
+    {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/layout_include_profile_module_chip.xml.flat",
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/layout/include_profile_module_chip.xml"
     },
     {
-        "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable_bg_input.xml.flat",
-        "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/bg_input.xml"
-    },
-    {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable_bg_icon_circle_red.xml.flat",
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/bg_icon_circle_red.xml"
+    },
+    {
+        "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable_bg_input.xml.flat",
+        "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/bg_input.xml"
     },
     {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/layout_fragment_home.xml.flat",
@@ -146,10 +154,6 @@
     {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable_bg_table_status_pending.xml.flat",
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/bg_table_status_pending.xml"
-    },
-    {
-        "merged": "com.labdigitiser.app-debug-31:/layout_activity_login.xml.flat",
-        "source": "com.labdigitiser.app-main-33:/layout/activity_login.xml"
     },
     {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable_bg_logout_outline.xml.flat",
@@ -274,6 +278,10 @@
     {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable_ic_user_outline.xml.flat",
         "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable/ic_user_outline.xml"
+    },
+    {
+        "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/drawable-nodpi_lablogo.png.flat",
+        "source": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-main-33:/drawable-nodpi/lablogo.png"
     },
     {
         "merged": "/Users/mactm/.gradle/daemon/8.7/com.labdigitiser.app-debug-31:/font_plusjakartasans_extrabold.ttf.flat",

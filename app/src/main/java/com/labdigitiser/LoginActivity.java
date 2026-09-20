@@ -78,6 +78,7 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
+        websiteRepository.clearSession();
         binding.loginButton.setEnabled(false);
         websiteRepository.login(username, password).enqueue(new Callback<ApiResponse<ApiLoginData>>() {
             @Override
@@ -89,7 +90,8 @@ public class LoginActivity extends AppCompatActivity {
 
                 ApiResponse<ApiLoginData> body = response.body();
                 if (!response.isSuccessful() || body == null || !body.isSuccess() || body.getData() == null) {
-                    String message = body != null ? body.getReadableMessage() : "Login failed";
+                    String fallback = body != null ? body.getReadableMessage() : "Login failed";
+                    String message = websiteRepository.getErrorMessage(response, fallback);
                     Toast.makeText(LoginActivity.this, message, Toast.LENGTH_LONG).show();
                     return;
                 }
@@ -97,15 +99,18 @@ public class LoginActivity extends AppCompatActivity {
                 ApiLoginData loginData = body.getData();
                 if (!isValidMember(loginData)) {
                     websiteRepository.clearSession();
+                    String role = loginData.getUser() == null ? null : loginData.getUser().getRole();
+                    String message = isMemberRole(role)
+                            ? "Member account is inactive or missing a login token. Please reset the user password from the website and try again."
+                            : "This app is for member accounts only. Admin should use the website dashboard.";
                     Toast.makeText(
                             LoginActivity.this,
-                            "This app is for active member accounts only. Admin should use the website dashboard.",
+                            message,
                             Toast.LENGTH_LONG
                     ).show();
                     return;
                 }
 
-                websiteRepository.clearSession();
                 websiteRepository.saveAuthToken(loginData.getToken());
                 websiteRepository.savePermissions(loginData.getPermissions());
                 saveDefaultPlant(loginData.getPlants());
@@ -138,7 +143,7 @@ public class LoginActivity extends AppCompatActivity {
                 ApiSessionData sessionData = body.getData();
                 if (sessionData.getUser() == null
                         || !sessionData.getUser().isActive()
-                        || !"member".equalsIgnoreCase(sessionData.getUser().getRole())) {
+                        || !isMemberRole(sessionData.getUser().getRole())) {
                     forceFreshLogin();
                     return;
                 }
@@ -192,7 +197,11 @@ public class LoginActivity extends AppCompatActivity {
                 && !loginData.getToken().trim().isEmpty()
                 && loginData.getUser() != null
                 && loginData.getUser().isActive()
-                && "member".equalsIgnoreCase(loginData.getUser().getRole());
+                && isMemberRole(loginData.getUser().getRole());
+    }
+
+    private boolean isMemberRole(String role) {
+        return role != null && "member".equalsIgnoreCase(role.trim());
     }
 
     private void openMain() {

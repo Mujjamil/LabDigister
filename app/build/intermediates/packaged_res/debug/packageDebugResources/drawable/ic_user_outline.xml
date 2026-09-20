@@ -6,12 +6,12 @@
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M9,8.1a2.6,2.6 0,1 0,0 -5.2a2.6,2.6 0,0 0,0 5.2z"
-        android:strokeColor="#6F7A6E"
+        android:strokeColor="@color/text_muted"
         android:strokeWidth="1.6" />
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M3.5,14.8c0,-2.2 2.4,-3.8 5.5,-3.8s5.5,1.6 5.5,3.8"
-        android:strokeColor="#6F7A6E"
+        android:strokeColor="@color/text_muted"
         android:strokeWidth="1.6"
         android:strokeLineCap="round" />
 </vector>

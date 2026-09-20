@@ -3,9 +3,9 @@
         <shape android:shape="rectangle">
             <gradient
                 android:angle="90"
-                android:centerColor="#264A86FF"
-                android:endColor="#004A86FF"
-                android:startColor="#004A86FF" />
+                android:centerColor="#2612BFD3"
+                android:endColor="#00149EEB"
+                android:startColor="#0018CBB9" />
             <corners android:radius="34dp" />
         </shape>
     </item>
